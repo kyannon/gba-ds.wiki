@@ -10,13 +10,25 @@ When there's a problem, the log reports it every 5 seconds: audio underruns, slo
 
 When reporting a bug, attach `gba-ds.log` from a run where it happened, and say which game and region.
 
+## GBA DS closes straight away, with no log
+
+If starting GBA DS from Ports goes straight back to the menu and there's no `gba-ds.log` in the `gba-ds` folder, the launcher couldn't run at all. Usually the files lost their permissions on the way: the zip was unzipped on a computer and the files copied over a network share or MTP. GBA DS handles that itself since v1.3 (the log then says "made the files runnable again"). With an older version, copy the zip itself to the device and unzip it there, or over SSH:
+
+```
+chmod +x "/storage/roms/ports/GBA DS.sh" /storage/roms/ports/gba-ds/*.sh /storage/roms/ports/gba-ds/gba-ds
+```
+
+If there's a `gba-ds-error.log` next to `GBA DS.sh` instead, the `gba-ds` folder isn't where it should be: unzip the whole zip into the Ports folder.
+
 ## Screens and touch (ROCKNIX)
 
 **The second screen stays dark, or both pictures are on one screen.** Stock ROCKNIX keeps the bottom panel off. `screens.sh` (run by `launch.sh`) switches it on and places it beside the top one for the run, then puts everything back on exit. Check the first lines of `gba-ds.log` for what it did. If you launched `gba-ds` some other way than `launch.sh` or the Ports entry, the panel isn't switched on. If GBA DS is ever force-killed, the screens can stay in its layout; starting and closing GBA DS again (or rebooting) puts them back.
 
 **Taps land in the wrong place.** Try `touch_map = screen` in `gba-ds.cfg`. If the menu is on the wrong screen, set `touch_screen` to `first` or `second` (see [Settings](Settings#screens)).
 
-**HOME doesn't open the menu.** Turn on the debug log (above), press HOME, and look for "raw joystick ... button N" in the log; put that number in `home_button`. Tapping the touchscreen always opens the menu, and `menu_combo = select+start` adds SELECT + START.
+**Buttons do the wrong thing.** Use **Map Buttons** in the game list's Settings (see [Playing](Playing#mapping-the-buttons)).
+
+**HOME doesn't open the menu.** Map it with **Map Buttons**, or turn on the debug log (above), press HOME, and look for "raw joystick ... button N" in the log; put that number in `home_button`. Tapping the touchscreen always opens the menu, and `menu_combo = select+start` adds SELECT + START.
 
 ## Sound crackles
 
