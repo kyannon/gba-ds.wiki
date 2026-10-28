@@ -16,16 +16,25 @@ GBA DS opens on a game list on the touchscreen (the bottom screen on the RG DS P
 | A or Start, or tap a game | Play |
 | Drag | Scroll |
 | X, or tap the button left of Settings | Switch between list and grid |
-| SELECT, or tap **Settings** | Settings (ROCKNIX: GBA DS in EmulationStation; BananaOS: GBA DS in its GBA list; Linux: Map Buttons; Android: ROM folder, RetroAchievements sign-in, Map Buttons) |
+| SELECT, or tap **Settings** | Settings (ROCKNIX: GBA DS in EmulationStation; BananaOS: GBA DS in its GBA list; Linux: Map Buttons, Updates; Android: ROM folder, RetroAchievements sign-in, Map Buttons) |
 | B or HOME | Back to EmulationStation / the launcher |
 
 ## Resume points
 
 Leaving a game saves its state automatically, and launching it again picks up exactly there; the game list shows where. `auto_resume = 0` turns this off. Battery saves (in-game saves) are written as usual too, so they're never at risk.
 
+## Updates (Linux)
+
+GBA DS can update itself on ROCKNIX, BananaOS and the Stock Linux OS (not yet on Android). It needs the device to be online.
+
+- **Automatic checks:** once a day, when the game list opens, GBA DS asks GitHub in the background whether there's a newer release (pre-releases are never offered). If there is, it shows what's new and asks: **Update now**, **Later** (asked again the next day) or **Skip this version** (not offered again; a newer one still is). Nothing is downloaded unless you choose Update now.
+- **By hand:** game list > **Settings** > **Updates** shows your version and when GBA DS last checked, with **Check now** and **Automatic checks: On / Off**.
+- **Update now** downloads the release's zip (B or **Cancel** stops it), checks it against the checksum GitHub publishes, installs it over the GBA DS folder and restarts into the new version. Everything in `gba-ds/states/` is kept, and so is your `gba-ds.cfg` (a new version's options keep their defaults until you add them; see [[Settings]]).
+- The **GBA DS** entry in Ports (`GBA DS.sh`) and its image are updated too.
+
 ## The pause menu
 
-Tap the touchscreen, or press **HOME** (Android: **SELECT + START** together, or **BACK**). Both screens dim, the game and its sound pause, and the menu appears on the touchscreen. It has four pages; switch with **L1 / R1** or by tapping the tabs. While the menu is open, the top screen shows the time (24-hour, from the device's clock) at the top left and the battery level at the top right. The menu works by touch or with the D-pad and A; B, Start or HOME closes it.
+Tap the touchscreen, or press **HOME** (Android: **SELECT + START** together, or **BACK**). Both screens dim, the game and its sound pause, and the menu appears on the touchscreen. It has three pages; switch with **L1 / R1** or by tapping the tabs. While the menu is open, the top screen shows the time (24-hour, from the device's clock) at the top left and the battery level at the top right. The menu works by touch or with the D-pad and A; B, Start or HOME closes it.
 
 **Game**
 - **Resume**
@@ -123,7 +132,7 @@ GBA DS earns [RetroAchievements](https://retroachievements.org) in **casual (sof
 
 ## Logos
 
-Until the second screen has something to show (title screen, intro, menus), it shows the game's logo. No logo files are shipped: the first time a game appears in the list, GBA DS boots it silently in the background, runs it to its title screen and renders just the layer that holds the logo, at the game's own resolution with transparency. It's saved as `states/logos/<CODE>.png`. The logo is drawn like a second GBA screen: centred in a GBA-sized picture, with the second screen's scaling and the LCD grid, so it matches the game beside it. **No Second Screen: Keep Blank** (pause menu → Display) leaves the second screen black instead.
+Until the second screen has something to show (title screen, intro, menus), it shows the game's logo. No logo files are shipped: the first time a game appears in the list, GBA DS boots it silently in the background, runs it to its title screen and renders just the layer that holds the logo, at the game's own resolution with transparency. It's saved as `states/logos/<CODE>.png`. The logo is drawn like a second GBA screen: at its own size, centred on dark grey in a GBA-sized picture (at half strength while it's all there is to show), with the second screen's scaling and the LCD grid, so its pixels match the game beside it. Everything else GBA DS puts on the second screen (maps, status screens, windows) is drawn the same way, at the game's own size. **No Second Screen: Keep Blank** (pause menu → Display) leaves the second screen black instead.
 
 To use your own art instead, put `<CODE>.png` (or `.bmp`) in `gba-ds/logos/` (Android: `GBA DS/logos/`). Art up to 240×160 is treated like the extracted logos; bigger images are fitted, smoothly, to where the GBA picture would be (without the grid). `<CODE>` is the game's four-letter code, listed in [[Supported games]].
 
