@@ -13,6 +13,7 @@
 - [[Map screen surrounds and overlays]]
 - [[Settings]]
 - [[Troubleshooting]]
+- [[Philosophy]]
 
 **Develop**
 - [[Adding second-screen compatibility for a game]]

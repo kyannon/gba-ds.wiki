@@ -23,6 +23,7 @@
 - **[[Map screen surrounds and overlays]]**: the generated map borders and your own overlay images.
 - **[[Settings]]**: every option in `gba-ds.cfg`, explained.
 - **[[Troubleshooting]]**: logs, and what to do when something doesn't work.
+- **[[Philosophy]]**: what GBA DS is meant to be, and why some feature requests get a no.
 
 ## For developers
 

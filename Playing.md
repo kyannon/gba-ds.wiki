@@ -21,7 +21,7 @@ GBA DS opens on a game list on the touchscreen (the bottom screen on the RG DS P
 
 ## Resume points
 
-Leaving a game saves its state automatically, and launching it again picks up exactly there; the game list shows where. `auto_resume = 0` turns this off. Battery saves (in-game saves) are written as usual too, so they're never at risk.
+Leaving a game saves its state automatically, and launching it again picks up exactly there; the game list shows where. The pause menu's **Save on Quit** and **Auto-Load** switch each half off (`save_on_quit = 0`, `auto_load = 0` in `gba-ds.cfg`). With Save on Quit off and Auto-Load on, the game picks up from the last resume point that was saved. Battery saves (in-game saves) are written as usual too, so they're never at risk.
 
 ## Updates (Linux)
 
@@ -39,24 +39,44 @@ Tap the touchscreen, or press **HOME** (Android: **SELECT + START** together, or
 **Game**
 - **Resume**
 - **Restart Game**: tap twice; unsaved progress is lost.
-- **Save State** / **Load State**: one slot per game (Load is greyed out until you've saved). HOME + R1 / L1 do the same during play.
-- **Close Game** (back to the game list) and **Close GBA DS**: both save a resume point first.
+- **Save State** / **Load State**, side by side (LEFT / RIGHT moves between them): one slot per game (Load is greyed out until you've saved). HOME + R1 / L1 do the same during play.
+- **Save on Quit: On / Off** and **Auto-Load: On / Off**, side by side: whether closing the game saves a resume point, and whether starting it picks up from one (see Resume points above). Remembered for next time.
+- **Close Game** (back to the game list) and **Close GBA DS**: both save a resume point first (while Save on Quit is on).
 
 **Display** (remembered for next time)
 - **Swap Screens**: game and second screen trade places (also **L3**, or HOME + Y).
 - **Scale**: Pixel Perfect (sharp, whole-number scale with a small border), Full Width (fills the width, keeps the shape, stays sharp), Zoom (fills the height, cutting off the left and right edges) or Stretch (fills the whole screen).
 - **LCD Grid**: a pixel grid like a GBA screen's, on both screens. `lcd_strength` sets how dark.
 - **Overlays**: primary / secondary / both / none. See [[Map screen surrounds and overlays]].
-- **No Second Screen: Show Logo / Keep Blank**: what the second screen shows when the game has nothing for it (title screens, menus, before the first map): the game's logo, or nothing.
 - **Frame Buffer**: off by default. On, the next frame is prepared while the current one is on screen, which smooths out the odd stutter at the cost of one frame (about 17 ms) of input delay.
 - **Match Display Rate**: off by default. On, the game runs at the screen's refresh rate (60 Hz: 0.5% faster than a GBA, too little to notice, with the sound adjusted to match) and each frame is shown for exactly one refresh. Off, a 60 Hz screen shows one frame twice about every 3.7 seconds: a small, regular stutter.
 
-**Extras** (Rewind and Show FPS are remembered for next time)
+**Extras** (Rewind is remembered for next time)
 - **Cheats**: see [below](#cheats).
 - **Achievements**: when signed in to RetroAchievements; see [below](#retroachievements).
 - **Take Screenshot**: both screens as they look right now, with your display settings, stacked top to bottom into one PNG in `/storage/roms/screenshots` (Android: `GBA DS/screenshots`); `screenshot_dir` changes the folder.
+- **Submit a Bug Report**: the same as the quick bar's bug button (see [below](#the-quick-bar-and-bug-reports)), for the moment you opened the menu.
 - **Rewind**: on by default. Hold **L2** to go back in time, up to 30 seconds (`rewind_seconds`), at double speed and without sound; let go to play on from there. Off saves the little work it takes to keep the buffer.
-- **Show FPS**: frames per second and % of full speed, above the game.
+
+## The quick bar and bug reports
+
+Swipe up from the bottom edge of the touchscreen for the quick bar. The game keeps running underneath it. In games with another button layout (the Tony Hawk's games, Super Mario Advance 2), **Controls** is at its top: see [Buttons](#buttons). Under that are the time, the frames per second (about 59.7 is full speed) and the battery level, then five buttons, and under them a line for messages (State saved. and the like):
+- **Save State** (floppy disk) and **Load State** (folder): the same slot as the pause menu's (greyed out until you've saved).
+- **Settings** (gear): the pause menu.
+- **Bug Report** (bug): see below.
+- **Close GBA DS** (walking out of a door): tap it twice; your resume point is saved as usual.
+
+Swipe down, or tap anywhere off its buttons, to put the bar away (tap again for the pause menu). It also goes when the pause menu opens (HOME or your menu buttons), and after 5 seconds untouched.
+
+**The pin** (top right of the bar) keeps it up: tap it and it turns white. Pinned, the bar doesn't hide by itself, comes back when you leave the pause menu, and is up when you start a game; a tap outside it opens the pause menu. It stays pinned until you tap the pin again (`quick_bar_pinned` in `gba-ds.cfg`).
+
+**Bug Report** (also in the pause menu: Extras > **Submit a Bug Report**) saves a bug report: a `.zip` in the `bug-reports` folder (`gba-ds/bug-reports/`, or `GBA DS/bug-reports/` on Android), named after the game and the date and time. It holds:
+- a save state of the game right then;
+- a save state from 10 seconds earlier (`-rewound`);
+- every button the game got in between (`-keys.txt`): each press and lift, and how long it was held;
+- your device and system, GBA DS's settings and the end of the log (`-info.txt`). Lines of the log that mention passwords or tokens are left out.
+
+From these, what you did can be played back exactly, frame by frame. So when something goes wrong, press the bug button as soon as you can after it, and attach the `.zip` to [an issue on GitHub](https://github.com/kyannon/gba-ds/issues), saying what you expected to happen. The 10 seconds start again after you load a state, rewind or restart the game.
 
 ## Buttons
 
@@ -73,7 +93,7 @@ Tap the touchscreen, or press **HOME** (Android: **SELECT + START** together, or
 | R2 (hold) | Fast-forward (`ff_speed`, default 3×) |
 | HOME + R1 / L1 | Quick save / load state |
 | HOME + Start | Quit |
-| HOME + X | FPS counter |
+| HOME + X | FPS counter above the game (the quick bar shows it too) |
 | HOME + Y | Swap screens |
 
 If HOME doesn't open the menu on your device, see `home_button` in [[Settings]]; `menu_combo = select+start` also makes SELECT + START open it.
@@ -91,12 +111,12 @@ Press each one when it's asked for. **Tap the touchscreen to skip** a button you
 
 The new mapping works straight away and is kept in `states/controllers.txt` for that controller. The log (`gba-ds.log`) has the same line: send it in an issue and it can be built into GBA DS for everyone with that device and system. Running Map Buttons again replaces it; deleting `controllers.txt` goes back to the built-in mappings.
 
-**Four-button layout (Tony Hawk's Pro Skater 2 and 3).** The GBA version uses L and R for two of the console games' four face buttons. Tap a layout under **Controls** at the bottom of the second screen (when it's the touchscreen).:
+**Four-button layout (Tony Hawk's Pro Skater 2 and 3).** The GBA version uses L and R for two of the console games' four face buttons. Swipe up from the bottom of the touchscreen for the [quick bar](#the-quick-bar-and-bug-reports) and tap a layout under **Controls**, at its top:
 - **GBA**: the layout above.
 - **Four buttons**: like the console games. Top = GBA A (grind), bottom = GBA B (ollie), left = GBA L (flip), right = GBA R (grab). L1 / R1 still work as L / R.
 - **Auto**: four buttons while you're skating, the GBA layout everywhere else (menus, pause, goal sheets, results), so A and B confirm and go back as the game expects. The tile for the layout in use right now is outlined.
 
-**SNES layout (Super Mario Advance 2).** Under **Controls**, **SNES** gives Super Mario World the Super Nintendo's buttons in levels:
+**SNES layout (Super Mario Advance 2).** Under **Controls** in the quick bar, **SNES** gives Super Mario World the Super Nintendo's buttons in levels:
 - bottom (B) jumps, left (Y) runs and carries, right (A) and top (X) spin-jump;
 - **L1 pans the camera left and R1 pans it right**, as on the SNES, without moving Mario. (In the GBA version L pans the way Mario faces.)
 
@@ -148,5 +168,6 @@ To use your own art instead, put `<CODE>.png` (or `.bmp`) in `gba-ds/logos/` (An
 | RetroAchievements sign-in and badges | `gba-ds/states/ra/` | `GBA DS/states/ra/` |
 | Your logos and overlays | `gba-ds/logos/`, `gba-ds/overlays/` | `GBA DS/logos/`, `GBA DS/overlays/` |
 | Screenshots | `/storage/roms/screenshots/` | `GBA DS/screenshots/` |
+| Bug reports | `gba-ds/bug-reports/` | `GBA DS/bug-reports/` |
 | Settings | `gba-ds/gba-ds.cfg` | `GBA DS/gba-ds.cfg` (optional) |
 | Log | `gba-ds/gba-ds.log` | `GBA DS/gba-ds.log`, `GBA DS/launch.log` |
