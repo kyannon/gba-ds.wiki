@@ -21,6 +21,8 @@ The USA, European and Japanese releases are all supported. Any other GBA game al
 | Golden Sun (Ougon no Taiyou: Hirakareshi Fuuin in Japan; preliminary) | `AGSE` `AGSD` `AGSF` `AGSI` `AGSS` `AGSJ` | the Status screen, each party member in turn; in battle, the one choosing | — |
 | Tactics Ogre: The Knight of Lodis (Tactics Ogre Gaiden in Japan; preliminary) | `ATOE` `ATOJ` (no European release) | the battle's unit list, on the unit under your cursor | — |
 | Pokémon Pinball: Ruby & Sapphire (preliminary) | `BPPE` | the table twice as tall over both screens, live, with the score bar | — |
+| F-Zero: GP Legend (F-Zero: Falcon Densetsu in Japan; preliminary) | `BFZE` `BFZP` `BFZJ` | the race HUD, with the course map twice as big | — |
+| River City Ransom EX (Downtown Nekketsu Monogatari EX in Japan; preliminary) | `BDTE` `BDTJ` (no European release) | the Status screen, with the top bar moved off the game screen | — |
 
 The codes are what `<CODE>` means in logo and overlay file names (see [Playing](Playing#logos) and [[Map screen surrounds and overlays]]).
 
@@ -136,6 +138,29 @@ The HUD is moved off the game screen rather than copied: GBA DS draws each frame
 - **After a cup**, the podium's CONGRATULATIONS!, the cup name, your portrait, place, rank and cup table move to the second screen, on dark grey; the podium, crowd and trophy stay on the game screen.
 - The game's **pause menu** stays on the game screen, with the last HUD below it. In the menus, the second screen shows the logo.
 - With one screen (`layout = single`), the HUD stays where the game draws it.
+
+## F-Zero: GP Legend
+
+As with Mario Kart: Super Circuit, the HUD is moved off the game screen rather than copied, so nothing behind it is lost.
+
+- **Racing** (Grand Prix, Story, Time Trial, Training):
+  - The game screen keeps the **speedometer** where the game draws it (bottom right) and shows your **RANK** in the bottom-left corner, where the course map was.
+  - The second screen has the **POWER** meter at the top centre, SPARE MACHINE and LAST (laps left) in the top-left corner (in Training, where LAST is alone, in the corner itself), the time, lap times and KO count in the top-right corner, and the **course map** with every racer's dot, twice as big, at the bottom centre. The game draws the map only every other frame, so it blinks on the GBA; here it's held steady, with the dots moving every frame.
+  - In Time Trial there's no RANK: the BEST TIME goes to the second screen's top-left corner instead, with LAST under it.
+- The game's **pause menu** stays on the game screen, with the HUD on the second screen.
+- Everywhere else (the menus, a story's objective screen and scenes, the course name as a race fades in, the RESULTS once a race ends or after GIVE UP) the second screen shows the logo.
+- With one screen (`layout = single`), the HUD stays where the game draws it.
+- The USA, European and Japanese releases have all been tried.
+
+## River City Ransom EX
+
+Preliminary. The USA release and the Japanese one (Downtown Nekketsu Monogatari EX).
+
+- **On the street,** the second screen shows the **Status screen** (pause, Status): your name, stamina bar and money along the top, and your stats, on a plain blue background. Its message box along the bottom is left black. It's opened in the background in a silent copy of the game about once a second; your game is never paused.
+- The **bar along the top of the game screen** (name, stamina, money) isn't drawn, on the street or in the pause menu, so the street shows there instead. The message box along the bottom stays.
+- At the Story / Manage Data menu, the title card and through a story's opening conversation, the second screen shows the logo.
+- With one screen (`layout = single`), the top bar stays where the game draws it.
+- Shops, restaurants and two players haven't been tried yet.
 
 ## Advance Wars and Advance Wars 2: Black Hole Rising
 
