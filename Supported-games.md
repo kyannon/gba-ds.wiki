@@ -1,28 +1,33 @@
 The USA, European and Japanese releases are all supported. Any other GBA game also runs (set `show_all = 1` to list them); it just plays on one screen, with the second screen dark.
 
-| Game | Codes (USA / Europe / Japan) | Second screen | Map button |
-|---|---|---|---|
-| Castlevania: Aria of Sorrow | `A2CE` `A2CP` `A2CJ` | map | Select |
-| Castlevania: Harmony of Dissonance | `ACHE` `ACHP` `ACHJ` | map | Select |
-| Castlevania: Circle of the Moon | `AAME` `AAMP` `AAMJ` | map, with the completion rate | Select |
-| Metroid: Zero Mission | `BMXE` `BMXP` `BMXJ` | map | Start |
-| Metroid Fusion | `AMTE` `AMTP` `AMTJ` | map | Start |
-| The Legend of Zelda: A Link to the Past & Four Swords | `AZLE` `AZLP` `AZLJ` | world and dungeon maps | L |
-| Tony Hawk's Pro Skater 2 (SK8 in Japan) | `ATHE` (USA and Europe) `ATHF` `ATHD` `ATHJ` | the goal sheet for the current run | — |
-| Mario Kart: Super Circuit (Mario Kart Advance in Japan) | `AMKE` `AMKP` `AMKJ` | the race HUD, results and podium | — |
-| Tony Hawk's Pro Skater 3 | `AT3E` (USA and Europe) `AT3F` `AT3D` | the goal list; optional four-button layout | — |
-| Super Mario Advance 2: Super Mario World | `AA2E` `AA2P` `AA2J` | the SELECT menu on the world map; the status bar in levels; optional SNES layout | — |
-| Final Fantasy Tactics Advance (preliminary) | `AFXE` `AFXP` `AFXJ` | in battles: the Status of the unit under the cursor, or the turn order and Laws; on the world map: today's Laws | — |
-| Advance Wars (Game Boy Wars Advance in Japan; preliminary) | `AWRE` `AWRP` `BGWJ` (Japan: on Game Boy Wars Advance 1+2, with Advance Wars 2) | in battles: the intel of the unit under the cursor, or the battle intel | — |
-| Advance Wars 2: Black Hole Rising (Game Boy Wars Advance 2 in Japan; preliminary) | `AW2E` `AW2P` `BGWJ` (Japan: on Game Boy Wars Advance 1+2, with Advance Wars) | in battles: the intel of the unit under the cursor, or the battle intel | — |
-| Fire Emblem (Rekka no Ken in Japan; preliminary) | `AE7E` `AE7X` (English, French, German) `AE7Y` (English, Spanish, Italian) `AE7J` | on the map: the status of the unit under the cursor | — |
-| Sword of Mana (Shinyaku Seiken Densetsu in Japan) | `AVSE` `AVSY` (Spanish, Italian) `AVSJ` | the Status screen | — |
-| Summon Night: Swordcraft Story (Craft Sword Monogatari in Japan; preliminary) | `AB4E` `AB4J` (no European release) | the Status screen, with where you are | — |
-| Golden Sun (Ougon no Taiyou: Hirakareshi Fuuin in Japan; preliminary) | `AGSE` `AGSD` `AGSF` `AGSI` `AGSS` `AGSJ` | the Status screen, each party member in turn; in battle, the one choosing | — |
-| Tactics Ogre: The Knight of Lodis (Tactics Ogre Gaiden in Japan; preliminary) | `ATOE` `ATOJ` (no European release) | the battle's unit list, on the unit under your cursor | — |
-| Pokémon Pinball: Ruby & Sapphire (preliminary) | `BPPE` | the table twice as tall over both screens, live, with the score bar | — |
-| F-Zero: GP Legend (F-Zero: Falcon Densetsu in Japan; preliminary) | `BFZE` `BFZP` `BFZJ` | the race HUD, with the course map twice as big | — |
-| River City Ransom EX (Downtown Nekketsu Monogatari EX in Japan; preliminary) | `BDTE` `BDTJ` (no European release) | the Status screen, with the top bar moved off the game screen | — |
+| Game | Codes (USA / Europe / Japan) | Second screen |
+|---|---|---|
+| Castlevania: Aria of Sorrow | `A2CE` `A2CP` `A2CJ` | map |
+| Castlevania: Harmony of Dissonance | `ACHE` `ACHP` `ACHJ` | map |
+| Castlevania: Circle of the Moon | `AAME` `AAMP` `AAMJ` | map, with the completion rate |
+| Metroid: Zero Mission | `BMXE` `BMXP` `BMXJ` | map |
+| Metroid Fusion | `AMTE` `AMTP` `AMTJ` | map |
+| The Legend of Zelda: A Link to the Past & Four Swords | `AZLE` `AZLP` `AZLJ` | world and dungeon maps |
+| Tony Hawk's Pro Skater 2 (SK8 in Japan) | `ATHE` (USA and Europe) `ATHF` `ATHD` `ATHJ` | the goal sheet for the current run |
+| Mario Kart: Super Circuit (Mario Kart Advance in Japan) | `AMKE` `AMKP` `AMKJ` | the race HUD, results and podium |
+| Tony Hawk's Pro Skater 3 | `AT3E` (USA and Europe) `AT3F` `AT3D` | the goal list; optional four-button layout |
+| Super Mario Advance 2: Super Mario World | `AA2E` `AA2P` `AA2J` | the SELECT menu on the world map; the status bar in levels; optional SNES layout |
+| Final Fantasy Tactics Advance | `AFXE` `AFXP` `AFXJ` | in battles: the Status of the unit under the cursor, or the turn order and Laws; on the world map: today's Laws |
+| Advance Wars (Game Boy Wars Advance in Japan) | `AWRE` `AWRP` `BGWJ` (Japan: on Game Boy Wars Advance 1+2, with Advance Wars 2) | in battles: the intel of the unit under the cursor, or the battle intel |
+| Advance Wars 2: Black Hole Rising (Game Boy Wars Advance 2 in Japan) | `AW2E` `AW2P` `BGWJ` (Japan: on Game Boy Wars Advance 1+2, with Advance Wars) | in battles: the intel of the unit under the cursor, or the battle intel |
+| Fire Emblem (Rekka no Ken in Japan) | `AE7E` `AE7X` (English, French, German) `AE7Y` (English, Spanish, Italian) `AE7J` | on the map: the status of the unit under the cursor |
+| Fire Emblem: The Sacred Stones (Seima no Kouseki in Japan) | `BE8E` `BE8P` `BE8J` | on the map: the status of the unit under the cursor |
+| Sword of Mana (Shinyaku Seiken Densetsu in Japan) | `AVSE` `AVSY` (Spanish, Italian) `AVSJ` | the Status screen |
+| Summon Night: Swordcraft Story (Craft Sword Monogatari in Japan) | `AB4E` `AB4J` (no European release) | the Status screen, with where you are |
+| Summon Night: Swordcraft Story 2 (Craft Sword Monogatari 2 in Japan) | `BSKE` `BSKJ` (no European release) | the Status screen |
+| Golden Sun (Ougon no Taiyou: Hirakareshi Fuuin in Japan) | `AGSE` `AGSD` `AGSF` `AGSI` `AGSS` `AGSJ` | the Status screen, each party member in turn; in battle, the one choosing |
+| Tactics Ogre: The Knight of Lodis (Tactics Ogre Gaiden in Japan) | `ATOE` `ATOJ` (no European release) | the battle's unit list, on the unit under your cursor |
+| Pokémon Pinball: Ruby & Sapphire | `BPPE` | the table twice as tall over both screens, live, with the score bar |
+| F-Zero: GP Legend (F-Zero: Falcon Densetsu in Japan) | `BFZE` `BFZP` `BFZJ` | the race HUD, with the course map twice as big |
+| River City Ransom EX (Downtown Nekketsu Monogatari EX in Japan) | `BDTE` `BDTJ` (no European release) | the Status screen, with the top bar moved off the game screen |
+| Spider-Man: Mysterio's Menace (Spider-Man: Mysterio no Kyoui in Japan) | `ASEE` (USA and Europe) `ASEJ` | the Select menu: the objective, password, suits, upgrades and web containers |
+| Sonic Pinball Party | `A3VE` `A3VP` | the table twice as tall over both screens, live (work in progress) |
+| Sonic Advance | `ASOE` `ASOP` `ASOJ` | the zone card, with the rings, score, time and lives |
 
 The codes are what `<CODE>` means in logo and overlay file names (see [Playing](Playing#logos) and [[Map screen surrounds and overlays]]).
 
@@ -69,7 +74,7 @@ You see the game's own map, with everything it shows (explored rooms, save and w
 
 ## Final Fantasy Tactics Advance
 
-Preliminary: a new second screen in v1.3.2, replacing the earlier one (which moved the game's dialogue and menus there).
+A new second screen since v1.3.2, replacing the earlier one (which moved the game's dialogue and menus there).
 
 - **In a battle, with the cursor on a unit** (yours, an enemy or a guest), the second screen is that unit's **Status** screen, as the game draws it, turning between its Equip and Abilities pages every 5 seconds.
 - **With the cursor on no unit** (or on the judge, who has no Status), it shows the **Laws** (forbidden and recommended) at the top and the **turn order** (the list L shows) below them. The list is too long to fit under the Laws, so its last rows are cut off at the bottom; who acts next always shows.
@@ -79,7 +84,7 @@ Preliminary: a new second screen in v1.3.2, replacing the earlier one (which mov
 
 ## Pokémon Pinball: Ruby & Sapphire
 
-Preliminary. The USA release.
+The USA release.
 
 - **On a table,** the two screens together show twice as much of it, **live**, as if they were one tall screen: GBA DS runs two more copies of the game alongside yours, with the same buttons every frame, drawing the parts of the table your game's view doesn't, so the flippers, the Pokémon and everything else move on both screens. Your game itself is never changed.
 - The view scrolls smoothly with the ball and never jumps. While the ball is in the table's upper part, your game is on the top screen with the next part of the table below it. Further down, the two screens show the whole lower table, and the ball is on the bottom screen only when it's down by the flippers.
@@ -93,7 +98,7 @@ Preliminary. The USA release.
 
 ## Golden Sun
 
-Preliminary. Every release has been tried walking about (USA / Europe, German, French, Italian, Spanish, Japanese), and battles in the USA / Europe and German ones; if a battle in another release doesn't work, its second screen keeps the logo.
+Every release has been tried walking about (USA / Europe, German, French, Italian, Spanish, Japanese), and battles in the USA / Europe and German ones; if a battle in another release doesn't work, its second screen keeps the logo.
 
 - **While you walk about,** the second screen shows the **Status** screen (the one in SELECT's menu), at the game screen's size and in your chosen window colour, turning to the next party member every 5 seconds. It's brought up in the background on a silent copy of the game, so it stays up to date without you opening it; your game is never paused or touched.
 - **In a battle,** while you choose what to do, the second screen shows the battle's Status screen of the character choosing (the first one in the Fight / Flee / Status menu). While the turn plays out, it shows the logo.
@@ -102,7 +107,7 @@ Preliminary. Every release has been tried walking about (USA / Europe, German, F
 
 ## Tactics Ogre: The Knight of Lodis
 
-Preliminary. The USA and Japanese (Tactics Ogre Gaiden) releases have both been tried.
+The USA and Japanese (Tactics Ogre Gaiden) releases have both been tried.
 
 - **In a battle,** the second screen shows the battle's unit list (R, View List), with its cursor on the unit your cursor is on in the field, yours or the enemy's (on an empty square, your leader). It follows as soon as your cursor stops on another square.
 - **Its pages** (the ones START turns through: level, HP, MP, element, the bars, side) change every 2.5 seconds. Its R SEARCH and START:DATA prompts are left out, as those buttons don't work there.
@@ -111,10 +116,22 @@ Preliminary. The USA and Japanese (Tactics Ogre Gaiden) releases have both been 
 
 ## Summon Night: Swordcraft Story
 
-Preliminary. The USA release and the Japanese one (Craft Sword Monogatari); there was no European release.
+The USA release and the Japanese one (Craft Sword Monogatari); there was no European release.
 
 - **While you play,** the second screen shows the **Status** screen from the START menu, at the game screen's size, with the menu's **Place** bar (where you are) over its bottom, its heading short enough to leave the row under the stats in view. Both are brought up in the background on a silent copy of the game; your game is never paused or touched. Where the menu can't be opened (a scene, a fight), the last picture stays.
+- **With more than one character** on the Status (L / R switch between them in the game), the second screen shows each in turn, 5 seconds each, with the Place bar over the button prompt.
+- It's taken again about every half second, and as soon as you arrive in a new area.
 - On the title screen, the second screen shows the logo, the whole sword included.
+
+## Summon Night: Swordcraft Story 2
+
+The USA release and the Japanese one (Craft Sword Monogatari 2); there was no European release.
+
+- **While you walk about,** the second screen shows the **Status** screen from the START menu (level, HP, experience, your portrait and your stats with each weapon), as the game draws it. It's opened in the background on a silent copy of the game about once a second; your game is never paused or touched.
+- **With more than one character** on the Status (L / R switch between them in the game), the second screen shows each in turn, 5 seconds each.
+- Where the menu can't be opened (a conversation, a scene, the game's own menus), the last Status picture stays.
+- At the title, and from there until the first Status picture, the second screen shows the logo.
+- Only the start of the story has been tried so far; battles, shops and the forge are still to try.
 
 ## Tony Hawk's Pro Skater 3
 
@@ -154,7 +171,7 @@ As with Mario Kart: Super Circuit, the HUD is moved off the game screen rather t
 
 ## River City Ransom EX
 
-Preliminary. The USA release and the Japanese one (Downtown Nekketsu Monogatari EX).
+The USA release and the Japanese one (Downtown Nekketsu Monogatari EX).
 
 - **On the street,** the second screen shows the **Status screen** (pause, Status): your name, stamina bar and money along the top, and your stats, on a plain blue background. Its message box along the bottom is left black. It's opened in the background in a silent copy of the game about once a second; your game is never paused.
 - The **bar along the top of the game screen** (name, stamina, money) isn't drawn, on the street or in the pause menu, so the street shows there instead. The message box along the bottom stays.
@@ -162,9 +179,38 @@ Preliminary. The USA release and the Japanese one (Downtown Nekketsu Monogatari 
 - With one screen (`layout = single`), the top bar stays where the game draws it.
 - Shops, restaurants and two players haven't been tried yet.
 
+## Sonic Advance
+
+The USA, European and Japanese releases, tried in Neo Green Hill Zone so far.
+
+- As each level starts, the second screen keeps the game's **zone card** (the stripe with the character's name, the zone's name and the act), taken as its name passes the middle, on black.
+- In the level, the **rings, score and time** move from the game screen to the top right of the second screen, over the card, with the **lives** just below.
+- The act's results stay on the game screen. On the title and menus, the second screen shows the logo.
+- Not tried yet: other zones and characters, bosses, special stages, Time Attack, VS and the Tiny Chao Garden.
+
+## Sonic Pinball Party
+
+The USA and European releases. **Work in progress:** glitches may occur on the tables, such as sprites misplaced or flickering for a frame, or part of the table drawn out of step for a moment. If you see one, press the quick bar's bug button right after it and send the report (see [Playing](Playing#the-quick-bar-and-bug-reports)). `pinball_live = 0` in `gba-ds.cfg` plays the game on one screen instead.
+
+- **On a table,** the two screens together show twice as much of it, **live**, as if they were one tall screen, as on Pokémon Pinball: GBA DS runs two more copies of the game alongside yours, drawing the parts of the table your game's view doesn't. Your game itself is never changed.
+- The view scrolls smoothly with the ball. While the ball is in the table's upper part, your game is on the top screen with the next part of the table below it; further down, the two screens show the whole lower table.
+- The **score bar** is at the top of the top screen and the **message line** at the bottom of the bottom screen. The **pause menu** and banners (SHOOT BONUS) appear on the top screen; a banner rising from the bottom shows at the bottom of the bottom screen for its first frame or two.
+- Tried so far on the Sonic and NiGHTS tables. The Samba de Amigo table, bonus stages and Story mode's conversations haven't been tried yet.
+- `pinball_live = 0` in `gba-ds.cfg` turns the copies off: the game then plays on one screen, with the logo on the other.
+- On the title and menus, the second screen shows the logo.
+
+## Spider-Man: Mysterio's Menace
+
+The USA and European release (one cartridge) and the Japanese one (Spider-Man: Mysterio no Kyoui).
+
+- **In a level,** the second screen shows the **Select menu**, as the game draws it: the level's picture, its objective and password, your suits, upgrades and web containers. It's opened in the background in a silent copy of the game about once a second; your game is never paused.
+- The game's own **pause menu** (START) and **Select menu** (SELECT) stay on the game screen; the second screen keeps its picture meanwhile.
+- At the title, through the intro and the screens between levels (story pictures, the city map with the next mission), and on the continue screen after you quit a level, the second screen shows the logo.
+- Only the first level has been tried so far.
+
 ## Advance Wars and Advance Wars 2: Black Hole Rising
 
-Preliminary. The USA and European releases of both, and in Japan Game Boy Wars Advance 1+2, which has both games on one cartridge. The two work the same way.
+The USA and European releases of both, and in Japan Game Boy Wars Advance 1+2, which has both games on one cartridge. The two work the same way.
 
 - **In a battle, on your turn,** the second screen shows the **intel of the unit under the cursor** (the screen R opens, with its text box, where the game puts them), yours or the enemy's (yours stays while you move it and pick its action), or else the **Battle Intel** (bases and funds) in the middle. Both are brought up in the background from the menus of a silent copy of the game, as the other games' maps are; your game is never paused.
 - Nothing leaves the game screen: the **CO and day plate**, the **terrain and unit info**, the DAMAGE box and **conversations** stay where the game draws them.
@@ -175,11 +221,19 @@ Preliminary. The USA and European releases of both, and in Japan Game Boy Wars A
 
 ## Fire Emblem
 
-Preliminary. The USA release, both European ones (English, French and German; English, Spanish and Italian) and the Japanese one (Rekka no Ken).
+The USA release, both European ones (English, French and German; English, Spanish and Italian) and the Japanese one (Rekka no Ken).
 
 - **With the cursor on a unit** (yours or another army's), the second screen is that unit's **status screen** (the one R opens), as the game draws it, turning through its three pages (personal data, items, weapon and support levels) every 5 seconds. It's opened in the background in a silent copy of the game, and taken again only when the cursor or a unit changes, so it holds still between pages.
 - **Otherwise** (the cursor on no unit, a unit selected, its menu and the battle forecast, fights, the other armies' turns, story scenes, the title and menus), the second screen shows the game's logo.
 - Nothing leaves the game screen: the unit, terrain and goal windows, menus, the battle forecast, conversations, the tutorial's boxes and the ENEMY PHASE / PLAYER PHASE banners stay where the game draws them.
+
+## Fire Emblem: The Sacred Stones
+
+The USA, European and Japanese (Seima no Kouseki) releases, tried in the prologue so far.
+
+- It works as in **Fire Emblem**: with the cursor on a unit, the second screen is that unit's **status screen**, turning through its three pages every 5 seconds; otherwise (no unit there, a unit selected, fights, the other armies' turns, story scenes, the title and menus) the game's logo.
+- Nothing leaves the game screen.
+- Not tried yet: later chapters, the world map between chapters (it shows the logo), the Tower of Valni and the creature campaign.
 
 ## Sword of Mana
 
