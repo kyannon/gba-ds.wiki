@@ -28,6 +28,9 @@ The USA, European and Japanese releases are all supported. Any other GBA game al
 | Spider-Man: Mysterio's Menace (Spider-Man: Mysterio no Kyoui in Japan) | `ASEE` (USA and Europe) `ASEJ` | the Select menu: the objective, password, suits, upgrades and web containers |
 | Sonic Pinball Party | `A3VE` `A3VP` | the table twice as tall over both screens, live (work in progress) |
 | Sonic Advance | `ASOE` `ASOP` `ASOJ` | the zone card, with the rings, score, time and lives |
+| Sonic Advance 2 | `A2NE` `A2NP` `A2NJ` | the zone card, with the rings, score, time and lives |
+| Mario & Luigi: Superstar Saga (Mario & Luigi RPG in Japan) | `A88E` `A88P` `A88J` | Bros. Info of the brother you're controlling |
+| Dragon Ball Z: The Legacy of Goku | `ALGE` `ALGP` (no Japanese release) | the pause menu, with the HP and Ki bars (or the counter SELECT and flying show) in place of its options |
 
 The codes are what `<CODE>` means in logo and overlay file names (see [Playing](Playing#logos) and [[Map screen surrounds and overlays]]).
 
@@ -188,6 +191,15 @@ The USA, European and Japanese releases, tried in Neo Green Hill Zone so far.
 - The act's results stay on the game screen. On the title and menus, the second screen shows the logo.
 - Not tried yet: other zones and characters, bosses, special stages, Time Attack, VS and the Tiny Chao Garden.
 
+## Sonic Advance 2
+
+The USA, European and Japanese releases, tried in Leaf Forest so far.
+
+- As each act starts, the second screen keeps the game's **zone card** (the zone's name, its emblem and the row of zone icons, on blue and black), the whole screen as the game draws it, once it has settled.
+- In the level, the **rings, score and time** move from the top of the game screen to the bottom left of the second screen, over the card's blue, and the **lives** from the bottom left to the card's bottom right. They stay there under water.
+- The pause window stays on the game screen. On the title and menus, the second screen shows the logo; after loading a state mid-act that wasn't saved with the card, the logo stays (above the moved HUD) until the next act's card.
+- Not tried yet: other zones and characters, bosses, special stages, Time Attack, multiplayer and the Tiny Chao Garden.
+
 ## Sonic Pinball Party
 
 The USA and European releases. **Work in progress:** glitches may occur on the tables, such as sprites misplaced or flickering for a frame, or part of the table drawn out of step for a moment. If you see one, press the quick bar's bug button right after it and send the report (see [Playing](Playing#the-quick-bar-and-bug-reports)). `pinball_live = 0` in `gba-ds.cfg` plays the game on one screen instead.
@@ -198,6 +210,24 @@ The USA and European releases. **Work in progress:** glitches may occur on the t
 - Tried so far on the Sonic and NiGHTS tables. The Samba de Amigo table, bonus stages and Story mode's conversations haven't been tried yet.
 - `pinball_live = 0` in `gba-ds.cfg` turns the copies off: the game then plays on one screen, with the logo on the other.
 - On the title and menus, the second screen shows the logo.
+
+## Mario & Luigi: Superstar Saga
+
+The USA, European and Japanese (Mario & Luigi RPG) releases.
+
+- **Walking about,** the second screen is the **Bros. Info** screen (SELECT's menu, the third icon), as the game draws it, filling the screen: the page of the brother you're controlling, the one in front. Swap them with START and the page follows within a moment. It's opened in the background in a silent copy of the game about once a second; your game is never paused.
+- In battles and on the title, the second screen shows the logo; in scenes, conversations and the game's own menus it keeps its picture.
+- Not tried yet: later areas, and the European and Japanese releases beyond their titles.
+
+## Dragon Ball Z: The Legacy of Goku
+
+The USA and European releases.
+
+- **Walking about,** the second screen is the game's **pause menu** (START) as it draws it: Level, Experience and To Next Level at the top, HP, Ki and Time at the bottom right. It's opened in the background in a silent copy of the game about once a second; your game is never paused.
+- The pause menu's list of options is left out. In its place goes whatever the game shows at the game screen's top left, moved off it, live: the **HP and Ki bars**, or, while you hold SELECT or fly, the **counter** the game shows in their place.
+- In the game's own pause menu and its screens, the second screen keeps its picture. On the title and menus it shows the logo.
+- The title screen paints Goku's hair over the Z, so in the logo the Z is drawn again there, in the game's own colours, to the official logo's shape.
+- Not tried yet: fights, later areas and most of the European release.
 
 ## Spider-Man: Mysterio's Menace
 
