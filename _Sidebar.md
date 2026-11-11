@@ -6,11 +6,12 @@
 - [[Install on Stock Linux OS]]
 - [[Install on Android]]
 - [[Launching from Android frontends]]
+- [Play in your browser](https://kyannon.github.io/gba-ds/)
 
 **Use**
 - [[Playing]]
 - [[Supported games]]
-- [[Map screen surrounds and overlays]]
+- [[Overlays]]
 - [[Settings]]
 - [[Troubleshooting]]
 - [[Philosophy]]

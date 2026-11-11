@@ -7,7 +7,7 @@ GBA DS opens on a game list on the touchscreen (the bottom screen on the RG DS P
 - **Which games:** only games with second-screen support are listed (see [[Supported games]]). `show_all = 1` lists every GBA ROM; the others play normally on one screen.
 - **The other screen** shows the selected game's logo, and the picture where it will resume once you've played it.
 - The list is rebuilt from the ROM folder each time it opens, so games you add or remove show up with nothing to re-run.
-- **First run:** each game's logo (and the Castlevanias' map border art) is pulled out of the ROM in the background, once. The selected game and the ones on screen go first. Tiles say "Loading thumbnail..." until their logo is ready. You don't have to wait for all of them: if you start a game before its own logo is ready, a "Preparing the game" screen waits for just that one (a few seconds; B goes back). While you play, the rest wait, so the game doesn't start with crackling sound; they carry on when you're back in the game list.
+- **First run:** each game's logo is pulled out of the ROM in the background, once. The selected game and the ones on screen go first. Tiles say "Loading thumbnail..." until their logo is ready. You don't have to wait for all of them: if you start a game before its own logo is ready, a "Preparing the game" screen waits for just that one (a few seconds; B goes back). While you play, the rest wait, so the game doesn't start with crackling sound; they carry on when you're back in the game list.
 
 | Input | Action |
 |---|---|
@@ -16,7 +16,7 @@ GBA DS opens on a game list on the touchscreen (the bottom screen on the RG DS P
 | A or Start, or tap a game | Play |
 | Drag | Scroll |
 | X, or tap the button left of Settings | Switch between list and grid |
-| SELECT, or tap **Settings** | Settings (ROCKNIX: GBA DS in EmulationStation; BananaOS: GBA DS in its GBA list; Linux: Map Buttons, Updates; Android: Folders (ROMs and saves), RetroAchievements sign-in, Map Buttons, Updates) |
+| SELECT, or tap **Settings** | Settings (ROCKNIX: GBA DS in EmulationStation; BananaOS: GBA DS in its GBA list; Linux: Map Buttons, Hotkeys, Updates; Android: Folders (ROMs and saves), RetroAchievements sign-in, Map Buttons, Hotkeys, Updates) |
 | B or HOME | Back to EmulationStation / the launcher |
 
 ## Resume points
@@ -50,14 +50,15 @@ Tap the touchscreen, or press **HOME** (Android: **SELECT + START** together, or
 - **Shader**: a pattern over every pixel, on both screens; each press picks the next. **Off**; **LCD Grid** (lines between the pixels, like a GBA's screen); **Scanlines** (a dark line under each row of pixels); **Soft Cells** (each pixel a little darker toward its edges); and three strengths of **Subpixels**, the red, green and blue stripes of a GBA's screen: **Light** for a dim screen or low brightness, the middle one, and **Strong** for a bright screen. The stripes darken the picture, so with them the colours are brightened to make up for it; the brightest colours can only go up to white, so they look a little darker than without. `lcd_strength` sets how dark the grid, scanlines and soft cells are. On the RG DS (2× scale), Soft Cells looks like the grid, and the subpixels have no room for their colours, so they're shown as a grey pattern.
 - **LCD Ghosting**: off by default. On, each frame of the game is shown half and half with the one before, as a GBA's slow screen blurred them: moving things leave a short trail, and sprites that a game flickers every other frame to make them see-through look see-through, as they did on a GBA. The game screen only.
 - **Color Correction**: off by default. On, the game's colours are shown as a Game Boy Advance's own screen showed them: darker and less saturated, as mGBA's GBA Color shader draws them (its sRGB profile, Darken Screen at its usual 0.5). On both screens: the game, and the maps, logos and status screens taken from it. Remembered for next time.
-- **Overlays**: primary / secondary / both / none. See [[Map screen surrounds and overlays]].
+- **Overlays**: a screen of its own. Off, Generated (GBA DS's bezel round the picture, in colours you pick, with or without its logo) or Custom (your own PNGs in `overlays/`), and which screens have them. See [[Overlays]].
 - **Frame Buffer**: off by default. On, the next frame is prepared while the current one is on screen, which smooths out the odd stutter at the cost of one frame (about 17 ms) of input delay. In the pinball games it's always on, needed for full speed, so it's greyed out there.
 - **Match Display Rate**: off by default. On, the game runs at the screen's refresh rate (60 Hz: 0.5% faster than a GBA, too little to notice, with the sound adjusted to match) and each frame is shown for exactly one refresh. Off, a 60 Hz screen shows one frame twice about every 3.7 seconds: a small, regular stutter.
-- **Screen shapes** (experimental; only on devices whose two screens are different shapes, such as the AYN Thor and the Retroid Pocket Duo, greyed out elsewhere): **Keep device aspect ratios** (each screen's picture as its own shape allows), **Match screen aspect ratios** (the wider screen's picture takes the other screen's shape, with black bars at its sides) or **Match screen sizes and aspect ratios** (the same, at the other screen's real size, against the edge nearest it). With Stretch and either match, both screens show the same shape, so Pokémon Pinball's table carries on across them. Overlays can be made for each: see [[Map screen surrounds and overlays]].
+- **Screen shapes** (experimental; only on devices whose two screens are different shapes, such as the AYN Thor and the Retroid Pocket Duo, greyed out elsewhere): **Keep device aspect ratios** (each screen's picture as its own shape allows), **Match screen aspect ratios** (the wider screen's picture takes the other screen's shape, with black bars at its sides) or **Match screen sizes and aspect ratios** (the same, at the other screen's real size, against the edge nearest it). With Stretch and either match, both screens show the same shape, so Pokémon Pinball's table carries on across them. Overlays can be made for each: see [[Overlays]].
 
 **Extras** (Swap Screens, Rewind, Fast Forward, Save on Quit and Auto-Load are remembered for next time)
-- **Swap Screens**: game and second screen trade places (also **L3**, or HOME + Y).
+- **Swap Screens**: game and second screen trade places (also HOME + Y).
 - **Cheats**: see [below](#cheats).
+- **Patches**: romhacks and other patches for the game; see [below](#patches).
 - **Achievements**: when signed in to RetroAchievements; see [below](#retroachievements).
 - **Take Screenshot**: both screens as they look right now, with your display settings, stacked top to bottom into one PNG in `/storage/roms/screenshots` (Android: `GBA DS/screenshots`); `screenshot_dir` changes the folder.
 - **Submit a Bug Report**: the same as the quick bar's bug button (see [below](#the-quick-bar-and-bug-reports)), for the moment you opened the menu.
@@ -68,7 +69,7 @@ Tap the touchscreen, or press **HOME** (Android: **SELECT + START** together, or
 
 ## The quick bar and bug reports
 
-Swipe up from the bottom edge of the touchscreen for the quick bar. The game keeps running underneath it. In games with another button layout (the Tony Hawk's games, Super Mario Advance 2), **Controls** is at its top: see [Buttons](#buttons). Under that are the time, the frames per second (about 59.7 is full speed) and the battery level, then five buttons, and under them a line for messages (State saved. and the like):
+Swipe up from the bottom edge of the touchscreen for the quick bar, or press **L3** (or HOME + X); press it again, or swipe down, to put it away. The game keeps running underneath it. In games with another button layout (the Tony Hawk's games, Super Mario Advance 2 and 3), **Controls** is at its top: see [Buttons](#buttons). Under that are the time, the frames per second (about 59.7 is full speed) and the battery level, then five buttons, and under them a line for messages (State saved. and the like):
 - **Save State** (floppy disk) and **Load State** (folder): the quick state, a slot of its own, apart from the pause menu's ten (Load is greyed out until you've saved one). HOME + R1 / L1 save and load it too.
 - **Settings** (gear): the pause menu.
 - **Bug Report** (bug): see below.
@@ -99,14 +100,26 @@ From these, what you did can be played back exactly, frame by frame. So when som
 | Start / Select | Start / Select |
 | HOME, or tap the touchscreen | Pause menu (Android: SELECT + START, or BACK) |
 | L2 (hold) | Rewind |
-| L3 (press the left stick) | Swap screens |
+| L3 (press the left stick) | Quick bar (as swiping up; again to put it away) |
 | R2 (hold) | Fast-forward (`ff_speed`, default 3×; Fast Forward in Extras turns it off) |
-| HOME + R1 / L1 | Quick save / load state (the quick bar's) |
+| HOME + R1 / L1 | Quick save / load state (the same state as the quick bar's buttons) |
 | HOME + Start | Quit |
-| HOME + X | FPS counter above the game (the quick bar shows it too) |
+| HOME + X | Quick bar (it shows the FPS too) |
 | HOME + Y | Swap screens |
+| HOME + B | Toggle the selected shader (off, and back on) |
 
 If HOME doesn't open the menu on your device, see `home_button` in [[Settings]]; `menu_combo = select+start` also makes SELECT + START open it.
+
+### Hotkeys
+
+The HOME + button shortcuts above are hotkeys: hold the hotkey button, then press the other one. To change them, open **Settings** in the game list and choose **Hotkeys** (beside Map Buttons):
+
+- **Hotkey button**: HOME (the default), SELECT, START or L3. With SELECT or START, the button still reaches the game when you tap it on its own; with L3, a tap on its own still opens the quick bar. HOME opens the menu whichever is the hotkey.
+- **Quit**, **Quick save state**, **Quick load state**, **Open quick menu** (the quick bar), **Swap screens** and **Toggle selected shader** (off, and back on to the one picked in the pause menu's Shader): the button for each.
+
+Pick a row (tap it, or the D-pad and A), then press the button you want for it. Tapping the touchscreen instead gives a shortcut no button (or keeps the hotkey button as it was). A button already used by another shortcut moves to the new one, and the other is left without. **Reset** goes back to HOME and the buttons above; **Done** (or B) keeps your choices for every game, in `states/hotkeys.cfg`. They can also be set in `gba-ds.cfg` (see the Buttons section of [[Settings]]), but once you've used Hotkeys in Settings, its choices win until you delete `hotkeys.cfg`. On Android, HOME is the BACK button (Android keeps HOME for itself), and Hotkeys calls it Back.
+
+With START as the hotkey, quitting is START + SELECT. With SELECT or START as the hotkey, the buttons you've given to shortcuts don't reach the game while the hotkey is held; the others do. If `menu_combo = select+start` is on too, SELECT + START opens the menu rather than doing a hotkey.
 
 ## Mapping the buttons
 
@@ -151,6 +164,23 @@ GBA DS reads RetroArch's cheat files (`.cht`, the format of the [libretro cheat 
 - Choices take effect immediately and are remembered per game (`states/<game>.cheats`); a file's own `cheatN_enable` values are used until you change something.
 - Cheats can crash or soft-lock a game, and anything they change is kept in your saves. Make a save state first.
 
+## Patches
+
+GBA DS applies patches (`.ips`, `.ups` and `.bps` files: romhacks, colour patches, translations) to a game as it starts, so the ROM itself stays as it is.
+
+- **Where:** each game has its own folder in GBA DS's `patches` folder (`gba-ds/patches`, on ROCKNIX and BananaOS; Android: `GBA DS/patches` on the internal storage; in the folder of your choice if you've moved GBA DS's files, see [[Install on ROCKNIX]] and [[Install on Android]]), named after the game and its region, for example `patches/Mario & Luigi - Superstar Saga (USA)`. GBA DS makes the folder the first time you play the game, so it's there to drop files into, whatever your ROM file is called. Name the patch files as you like: the name is what the list shows. `patch_dir` changes the folder.
+- **Using them:** pause menu → Extras → **Patches** lists the game's patches with an On/Off switch each (D-pad and A, L1 / R1 a page at a time, B to go back, or tap one), and at the bottom what GBA DS makes of the selected one: a tested romhack (see [Supported games](Supported-games#romhacks-and-patched-roms)), untested, or made for another version of the game (that can't be switched on). Switching one on or off asks first ("Sure?"): save your game, then A restarts the game with the change, or Y leaves it for now so you can change more first. When the change can't upset your saves, the game doesn't restart: it carries on from where you were, with the change ("carry on from here", the question says). That's when the patched game is the same size as before and keeps the same battery save and save states: the two "separate" switches off, as for a colour patch. Colours already on the screen change as the game draws them again.
+- **Patches GBA DS knows:** a list of colour restorations, voice removals and translations (see [Supported games](Supported-games#romhacks-and-patched-roms)) is built in, so the list names them whatever their file is called, says whether they're tested, and warns when one was made for another version of the game than your ROM.
+- **Several at once:** you can switch on up to seven. They're applied in order, top to bottom: the ones that are on sit at the top of the list, numbered, and a patch you switch on goes last. To change the order, press X on one (or tap its number), move it with Up / Down (or tap where it should go), then press A. With two or more on, the list says what they make together, and warns you when they won't go together:
+  - **Fails:** a `.ups` or `.bps` patch is made for the unchanged game, so it only works first in the list (and only one of those can be on). Move it up, or it's left out when the game starts.
+  - **A name in gold:** that patch changes some of the same parts of the game as one above it, and wins there, so the two may not work together.
+- **Restart:** when the patches aren't the ones the game started with (you pressed Y, or moved one), the top row of the list says so: A on it, then A again, restarts the game with them. Otherwise they're used the next time you start the game.
+- **Saves:** a game with a patch on has its own battery save and save states by default, named `<game> + <patch>` (with several, all their names, whatever their order), so a romhack that changes the whole game never loads the original's. The two switches at the top of the list turn either off, for a patch that keeps the game's saves working (a colour patch, say).
+- **Save states and patches:** a save state remembers which version of the game it was saved with. Loading one saved with different patches (or none, or another copy of the game) still works, but a note says so ("This state was saved without the patches on: it may not work"), because the game's insides can differ: if things look wrong, load another state or switch the patches back.
+- **RetroAchievements** are off while a patch is on (they aren't allowed for patched games); the banner as the game starts says so.
+- A patch named as the ROM, beside it (`Mario & Luigi.ips` beside `Mario & Luigi.gba`), the way RetroArch uses them, is always on: it shows in the list as "Always".
+- A ROM you've patched yourself works as well, with no patch file.
+
 ## RetroAchievements
 
 GBA DS earns [RetroAchievements](https://retroachievements.org) in **casual (softcore) mode**.
@@ -168,19 +198,23 @@ GBA DS earns [RetroAchievements](https://retroachievements.org) in **casual (sof
 
 ## Logos
 
-Until the second screen has something to show (title screen, intro, menus), it shows the game's logo. No logo files are shipped: the first time a game appears in the list, GBA DS boots it silently in the background, runs it to its title screen and renders just the layer that holds the logo, at the game's own resolution with transparency. It's saved as `states/logos/<CODE>.png`. The logo is drawn like a second GBA screen: at its own size, centred on dark grey in a GBA-sized picture (at half strength while it's all there is to show), with the second screen's scaling and the LCD grid, so its pixels match the game beside it. Everything else GBA DS puts on the second screen (maps, status screens, windows) is drawn the same way, at the game's own size. **No Second Screen: Keep Blank** (pause menu → Display) leaves the second screen black instead.
+Until the second screen has something to show (title screen, intro, menus), it shows the game's logo. No logo files are shipped: the first time a game appears in the list, GBA DS boots it silently in the background, runs it to its title screen and renders just the layer that holds the logo, at the game's own resolution with transparency. It's saved as `states/logos/<CODE>.png`. The logo is drawn like a second GBA screen: at its own size, centred on dark grey in a GBA-sized picture (at half strength while it's all there is to show), with the second screen's scaling and the LCD grid, so its pixels match the game beside it. Everything else GBA DS puts on the second screen (maps, status screens, windows) is drawn the same way, at the game's own size. `show_logo = 0` in `gba-ds.cfg` leaves the second screen black instead.
 
 To use your own art instead, put `<CODE>.png` (or `.bmp`) in `gba-ds/logos/` (Android: `GBA DS/logos/`). Art up to 240×160 is treated like the extracted logos; bigger images are fitted, smoothly, to where the GBA picture would be (without the grid). `<CODE>` is the game's four-letter code, listed in [[Supported games]].
 
 ## Where files go
+
+`gba-ds/` and `GBA DS/` below are GBA DS's folders as installed. Its own files (everything but the battery saves, screenshots on ROCKNIX and the settings file on ROCKNIX) can be kept somewhere else: `data_dir` on ROCKNIX and BananaOS (see [Settings](Settings#files-and-folders)), **Settings** → **Folders** → **Choose GBA DS folder** on Android.
 
 | What | ROCKNIX | Android |
 |---|---|---|
 | Battery saves (`.sav`) | next to the ROM (`save_dir` changes it). On first launch an existing RetroArch `Game.srm` is copied to `Game.sav`; the `.srm` is left alone. | next to the ROM |
 | Save states (`<game>.quick.state` for the quick bar, `<game>.slot0.state` to `.slot9.state` for the pause menu's slots), resume points (`<game>.auto.state`), with `.ra` beside them | `/storage/roms/ports/gba-ds/states/` (`state_dir`) | `GBA DS/states/` |
 | Menu settings (`prefs.cfg`), game list settings (`library.cfg`) | `gba-ds/states/` | `GBA DS/states/` |
-| Cheat choices (`<game>.cheats`) | `gba-ds/states/` | `GBA DS/states/` |
-| Extracted logos and map borders | `gba-ds/states/logos/`, `gba-ds/states/frames/` | `GBA DS/states/…` |
+| Cheat choices (`<game>.cheats`), patch choices (`<game>.patches`) | `gba-ds/states/` | `GBA DS/states/` |
+| Hotkeys (`hotkeys.cfg`), Map Buttons (`controllers.txt`) | `gba-ds/states/` | `GBA DS/states/` |
+| Patches | `gba-ds/patches/<game>/` | `GBA DS/patches/<game>/` |
+| Extracted logos | `gba-ds/states/logos/` | `GBA DS/states/…` |
 | RetroAchievements sign-in and badges | `gba-ds/states/ra/` | `GBA DS/states/ra/` |
 | Your logos and overlays | `gba-ds/logos/`, `gba-ds/overlays/` | `GBA DS/logos/`, `GBA DS/overlays/` |
 | Screenshots | `/storage/roms/screenshots/` | `GBA DS/screenshots/` |

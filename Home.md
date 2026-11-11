@@ -15,12 +15,13 @@
 - **[[Install on Stock Linux OS]]**: the same zip as a port on the RG DS Plus's Stock Linux OS (experimental).
 - **[[Install on Android]]**: the APK, permissions and the `GBA DS` folder.
 - **[[Launching from Android frontends]]**: GammaOS, Daijisho, ES-DE and other launchers, with the intent arguments they need.
+- **[Play in your web browser](https://kyannon.github.io/gba-ds/)** (beta): GBA DS with both screens on a computer, a tablet or a phone, with nothing to install.
 
 ## Using GBA DS
 
 - **[[Playing]]**: the game list, the pause menu, buttons, resume points, cheats, RetroAchievements, screenshots, and where every file goes.
 - **[[Supported games]]**: what each game shows on the second screen, and per-game details.
-- **[[Map screen surrounds and overlays]]**: the generated map borders and your own overlay images.
+- **[[Overlays]]**: GBA DS's bezel round the picture, and your own overlay images.
 - **[[Settings]]**: every option in `gba-ds.cfg`, explained.
 - **[[Troubleshooting]]**: logs, and what to do when something doesn't work.
 - **[[Philosophy]]**: what GBA DS is meant to be, and why some feature requests get a no.
