@@ -2,7 +2,7 @@ Settings live in **`gba-ds.cfg`**: `/storage/roms/ports/gba-ds/gba-ds.cfg` on RO
 
 Four files are read in order, later ones winning:
 1. `gba-ds.cfg`;
-2. `states/prefs.cfg`: what you chose in the pause menu (screens swapped, scaling, shader, color correction, LCD ghosting, overlays and the bezel, frame buffer, match display rate, screen shapes, rewind, fast forward and its speed, save on quit, auto-load, the quick bar's pin). GBA DS rewrites this file; to change those settings, use the menu, or delete the line from `prefs.cfg`.
+2. `states/prefs.cfg`: what you chose in the pause menu (screens swapped, scaling, shader, color correction, LCD ghosting, overlays and the bezel, frame buffer, match display rate, screen shapes, screen placement, rewind, fast forward and its speed, save on quit, auto-load, the quick bar's pin). GBA DS rewrites this file; to change those settings, use the menu, or delete the line from `prefs.cfg`.
 3. `states/library.cfg`: the game list's view (list or grid) and, on Android, the ROM folder, the save folder and the saves' type (Settings > Folders);
 4. `states/hotkeys.cfg`: what you chose in Settings > Hotkeys.
 
@@ -30,6 +30,7 @@ Updating from the game list (Settings > Updates) keeps your `gba-ds.cfg`. Unzipp
 | `swap` | `0` | `1` puts the second screen first (top) and the game second. The menu's Swap Screens and its hotkey (HOME + Y) are remembered in `prefs.cfg` and win over this. |
 | `touch_screen` | `second` | `first` or `second`: the screen with the touch panel. The menu and game list are drawn there. |
 | `screen_match` | `keep` | **Experimental.** When your two screens' shapes differ (a widescreen top screen over a narrower bottom one, as on the AYN Thor): `keep` draws each screen's picture as its own screen's shape allows; `aspect` gives the wider screen's picture the other screen's shape (black bars at the sides); `size` gives it the other screen's real size too, at the edge nearest the other screen, so a picture that carries on across both (Pokémon Pinball's table) lines up. The pause menu's **Display** page has it as Keep device aspect ratios / Match screen aspect ratios / Match screen sizes and aspect ratios. Does nothing on two screens of a shape. |
+| `screen_placement` | `center` | With two screens: `center` puts each screen's picture in the middle of its screen; `no_gap` puts the top screen's picture against its bottom edge and the bottom screen's against its top, as close together as they go. Only moves pictures that don't fill the screen's height (Pixel Perfect, Full Width). The pause menu's **Display** page has it as **Screen Placement**. |
 | `screen_ppi` | (unset) | `top,bottom`, e.g. `367,419`: your screens' pixels per inch, for `screen_match = size`. GBA DS knows them for the AYN Thor, Retroid Pocket Duo and Duo Lite, AYANEO Pocket DS and Anbernic RG DDS (recognised by their screens' resolutions; the Duo and Duo Lite by the nearer of the two to what Android reports); on other devices it uses what the system reports. Set this if the size match comes out wrong on yours. |
 | `top_screen` | `auto` | Android only: which display is the top screen. `auto`: the larger one when they differ in size (the AYN Thor's 1920x1080 screen), else the second display (the RG DS). `app`: the display GBA DS opens on. `second`: the other one. Set it if the game and the second screen come up the wrong way round, or Pokémon Pinball's table is upside down. |
 | `sway` | `1` | On ROCKNIX, ask the sway compositor to make the window full screen across both outputs. `0` leaves the window as it is. |
@@ -53,7 +54,7 @@ Updating from the game list (Settings > Updates) keeps your `gba-ds.cfg`. Unzipp
 | `bezel_outer` | `102060` | The generated bezel's colour outside that (RRGGBB). |
 | `border_color` | `000000` | Colour behind the map image where nothing else is drawn (RRGGBB). |
 | `show_fps` | `0` | Frames per second and % of full speed above the game, all the time. The quick bar (HOME + X) shows the frames per second whenever it's up. |
-| `match_display` | `0` | **Match Display Rate**: run the game at the display's refresh rate instead of the GBA's 59.73 frames a second, when the two are within 1.5% (a 60 Hz screen: 0.46% faster, sound resampled to match, which you can't hear), and present each frame in step with the display. The GBA's own rate on a 60 Hz screen shows one frame twice about every 3.7 seconds, a small regular stutter; matched, every frame gets exactly one refresh. Also in the pause menu. |
+| `match_display` | `0` | **Match Display Rate**: run the game at the display's refresh rate instead of the GBA's 59.73 frames a second, when the two are within 1.5% (a 60 Hz screen: 0.46% faster, sound resampled to match, which you can't hear), and present each frame in step with the display. The GBA's own rate on a 60 Hz screen shows one frame twice about every 3.7 seconds, a small regular stutter; matched, every frame gets exactly one refresh. A game that can't keep up (frames late for their refresh three seconds in a row) goes back to the GBA's rate until it's started again or the setting is turned on again (the menu says "Off for now"). Also in the pause menu. |
 | `rewind` | `1` | Keep a rewind buffer: hold **L2** to go back in time. Also in the pause menu (Extras). |
 | `rewind_seconds` | `30` | How far back rewind goes (5-300). The buffer holds the differences between states, about 1 MB a second. |
 | `frame_buffer` | `0` | Prepare the next frame while the current one is shown: smoother, one frame (about 17 ms) more input delay. Also in the pause menu. Always on in the pinball games' two-screen tables (Pokémon Pinball, Sonic Pinball Party, Muppet Pinball Mayhem), which need it for full speed. |
@@ -96,7 +97,7 @@ What `map_crop` changes in the Metroid map screens:
 
 | Option | Default | |
 |---|---|---|
-| `save_dir` | empty | Battery saves (`.sav`). Empty: next to the ROM. An existing RetroArch `.srm` is copied to `.sav` the first time you play a game, and so is a save next to the ROM when this is another folder. Android: Settings > Folders. |
+| `save_dir` | empty | Battery saves (`.sav`). Empty: next to the ROM. Any other folder is made if it isn't there, so you can keep saves where you sync them to other devices (for example `/storage/roms/saves/gba`, with `save_ext = srm` if those devices run RetroArch). An existing RetroArch `.srm` is copied to `.sav` the first time you play a game, and so is a save next to the ROM when this is another folder (the one next to the ROM is left there). Android: Settings > Folders. |
 | `save_ext` | `sav` | The battery saves' extension: `sav`, or `srm` to use RetroArch's own save files in `save_dir` (BananaOS: `srm` in `/data/saves/gba`, set by GBA DS's launcher). An existing save in the other form is copied the first time you play a game. |
 | `save_from` | empty | A folder where GBA DS kept its `.sav` saves before (BananaOS: `/data/saves`). A game's save there is carried over the first time you start it, or when it's newer than the one in `save_dir` (that one kept as `.bak`). |
 | `data_dir` | empty | GBA DS's own folder for its files: `states/`, `cheats/`, `overlays/`, `logos/`, `patches/`, `bug-reports/`. Empty: the app's folder (`gba-ds/`). Set it in a file of its own, `data-folder.cfg` beside `gba-ds.cfg` (one line, for example `data_dir = /storage/roms/gba-ds-data`; the folder it goes in must already exist, and GBA DS makes the last folder itself), which updates and unzipping a new version leave alone. GBA DS moves its files there the next time it starts, and back if you take the line out. If the folder's card isn't in, GBA DS says so in the game list and uses the app's folder for that run. Android: Settings > Folders > Choose GBA DS folder. |
@@ -119,6 +120,7 @@ What `map_crop` changes in the Metroid map screens:
 | Option | Default | |
 |---|---|---|
 | `audio_latency` | `64` | Sound buffer in milliseconds. Raise it if the sound crackles; lower is snappier. |
+| `cpu_performance` | `1` | ROCKNIX only: the CPU and memory run at full clock (the "performance" governor) while GBA DS is open, and the governors chosen in EmulationStation come back when it closes. GBA DS runs more than one copy of the game (the hidden one for the map), so a governor that lets the clock drop between frames can make games stutter and the sound break up. `0` leaves the governors alone. |
 
 ## Android only
 
